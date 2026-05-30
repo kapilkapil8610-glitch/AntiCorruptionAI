@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Anti-Corruption AI Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@v5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0B0F19;
+            --card-bg: #131C2E;
+            --accent-blue: #00D2FF;
+            --accent-green: #00F5A0;
+            --text-main: #FFFFFF;
+            --text-muted: #8A99AD;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar-cyber {
+            background: rgba(19, 28, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(0, 210, 255, 0.2);
+            padding: 15px 0;
+        }
+        .navbar-brand-cyber {
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main) !important;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+        .navbar-brand-cyber span {
+            color: var(--accent-blue);
+        }
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+        }
+        .form-label-cyber {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+        .form-control-cyber {
+            background-color: #080D16 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: var(--text-main) !important;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .form-control-cyber:focus {
+            border-color: var(--accent-blue) !important;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3) !important;
+        }
+        .btn-cyber-primary {
+            background: linear-gradient(135deg, #0072FF, #00D2FF);
+            color: white;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 30px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+        }
+        .btn-cyber-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+            color: white;
+        }
+        .btn-cyber-success {
+            background: linear-gradient(135deg, #00B4DB, #00F5A0);
+            color: #0B0F19;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            width: 100%;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 245, 160, 0.2);
+        }
+        .btn-cyber-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 245, 160, 0.4);
+        }
+        .security-badge {
+            background: rgba(0, 210, 255, 0.05);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-cyber">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand navbar-brand-cyber" href="/">
+                <i class="fa-solid <i class="fa-solid fa-shield-halved me-2"></i>ANTI-CORRUPTION <span>AI CELL</span>
+            </a>
+            <a href="/track/" class="btn btn-cyber-primary">
+                <i class="fa-solid fa-magnifying-glass me-2"></i>शिकायत ट्रैक करें
+            </a>
+        </div>
+    </nav>
+
+    <div class="container flex-grow-1 d-flex align-items-center justify-content-center">
+        <div class="col-lg-7">
+            <div class="cyber-card">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold tracking-wide">शिकायत पंजीकरण केंद्र</h2>
+                    <p style="color: var(--text-muted);">ADVANCED REAL-TIME AI EVIDENCE VALIDATOR</p>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label form-label-cyber">शिकायत का मुख्य शीर्षक (Title)</label>
+                        <input type="text" name="title" class="form-control form-control-cyber" placeholder="उदा. राजस्व कार्यालय में पटवारी रिश्वत मांग रहा है" required>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label form-label-cyber">वीडियो साक्ष्य संलग्न करें (Video Evidence)</label>
+                        <input type="file" name="video" accept="video/*" class="form-control form-control-cyber" required>
+                    </div>
+
+                    <div class="security-badge mb-5">
+                        <div class="d-flex align-items-start">
+                            <i class="fa-solid fa-user-secret fa-2x text-info me-3 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold text-info m-0 mb-1">🔐 100% गुमनाम सुरक्षा (Anonymous Security)</h6>
+                                <p class="m-0 small" style="color: var(--text-muted); line-height: 1.5;">आपका नाम, आईपी एड्रेस या कोई भी निजी जानकारी हमारे डेटाबेस में रिकॉर्ड नहीं की जाती है। बेखौफ होकर भ्रष्टाचार के खिलाफ आवाज उठाएं।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-cyber-success">
+                        <i class="fa-solid fa-bolt me-2"></i>वीडियो सत्यापित कर अपलोड करें
+                    </button>
+                </form>
+            </div>
+            
+            <p class="text-center mt-4 small" style="color: var(--text-muted);">
+                Secure Portal backed by Django Core & Real-time OpenCV Automation Layer.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
